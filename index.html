@@ -998,6 +998,7 @@ body #s-bul .rbar select{border-radius:999px!important;color:#F2F0EC}
 .intro-logos img.l1{height:calc(var(--h)*1.6)!important;margin-bottom:calc(var(--h)*-.078)}
 .intro-logos .intro-x{align-self:flex-end;margin-bottom:calc(var(--h)*.559 - 10px)}
 .map.gmap{background:#1B1E20}.map.gmap iframe{display:block;width:100%;height:100%;border:0}
+#v-bld.fcover .bgs img{object-fit:cover!important}
 </style>
 </head>
 <body>
@@ -1109,13 +1110,15 @@ body #s-bul .rbar select{border-radius:999px!important;color:#F2F0EC}
 <script>
 /* ===== Focus Güneşli: blok karşıdan görünüşleri ve kat bantları ===== */
 const FRONT={
- a:{d:'https://d2ol7oe51mr4n9.cloudfront.net/user_3MlHSdBv5tLabTZYUUS2JGqlMFo/6e6d8008-002d-4598-b60b-a7db91c5d8b1.jpg',n:'https://d2ol7oe51mr4n9.cloudfront.net/user_3MlHSdBv5tLabTZYUUS2JGqlMFo/ddaefa58-42c5-4449-ae45-f9e5d13a89d3.jpg',left:210,right:990,roofTop:297,groundTop:1316,groundBottom:1455,floors:12},
+ a:{d:'img/a-on-gunduz.jpg',n:'img/a-on-gece.jpg',vw:2688,vh:1520,cover:1,left:925,right:1756,roofTop:167,groundTop:1127,groundBottom:1260,floors:12},
  b:{d:'https://d2ol7oe51mr4n9.cloudfront.net/user_3MlHSdBv5tLabTZYUUS2JGqlMFo/13b57e38-8aa0-4f39-a263-e82c4d245cfd.jpg',n:'https://d2ol7oe51mr4n9.cloudfront.net/user_3MlHSdBv5tLabTZYUUS2JGqlMFo/1b9712d1-2e11-409d-a414-7046ecdff8e5.jpg',left:234,right:966,roofTop:387,groundTop:1350,groundBottom:1455,floors:10}};
 function siteImg(){const im=document.querySelector('#siteSvg image');if(im)im.setAttribute('href',document.body.classList.contains('night')?'img/exterior-night.jpg':'img/exterior-day.jpg')}
 function buildFront(b){
   const F=FRONT[b.id];if(!F)return;
   const night=document.body.classList.contains('night');
   document.getElementById('bgs').innerHTML=`<img data-k="on-d" src="${F.d}" alt="${b.L} Blok ön cephe" class="${night?'':'on'}"><img data-k="on-n" src="${F.n}" alt="${b.L} Blok ön cephe, gece" class="${night?'on':''}">`;
+  document.getElementById('flSvg').setAttribute('viewBox',`0 0 ${F.vw||1200} ${F.vh||1607}`);
+  document.getElementById('flSvg').setAttribute('preserveAspectRatio',F.cover?'xMidYMid slice':'xMidYMid meet');document.getElementById('v-bld').classList.toggle('fcover',!!F.cover);
   const fh=(F.groundTop-F.roofTop)/F.floors,w=F.right-F.left;let s='';
   b.floors.forEach(f=>{if(!f.units.length)return;const n=f.k==='z'?0:+f.k;if(!n)return;const y=F.groundTop-n*fh;
     const tx=F.right+24,ty=y+fh/2-26;
@@ -1324,14 +1327,14 @@ function show(id){document.querySelectorAll('.view').forEach(v=>{const was=v.cla
 let lastUnit=null;
 function route(){
   const h=decodeURIComponent(location.hash.slice(1));
-  if(h==='galeri'){crumb([['Vaziyet','vaziyet'],['Galeri','']]);show('v-gal');scrollTo(0,0);requestAnimationFrame(()=>gShow(gi));return}
+  if(h==='galeri'){crumb([['Bloklar','vaziyet'],['Galeri','']]);show('v-gal');scrollTo(0,0);requestAnimationFrame(()=>gShow(gi));return}
   const m=h.match(/^blok-([a-d])(?:-(kat|daire)-([a-z0-9]+))?$/);const b=m&&getB(m[1]);
   if(!b){crumb([]);show('v-site');siteFit();return}
-  const base=[['Vaziyet','vaziyet'],[b.L+' Blok','blok-'+b.id]];
+  const base=[['Bloklar','vaziyet'],[b.L+' Blok','blok-'+b.id]];
   if(m[2]==='daire'){const u=b.units.find(x=>String(x.no)===m[3]);if(u){if(lastUnit!==u){showLower=false;dview='img';droom=null;dimg=0}lastUnit=u;$('#daiPage').innerHTML=daiPage(b,u);crumb([...base,[u.f.n,'blok-'+b.id+'-kat-'+u.f.k],['Daire '+pad(u.no),'']]);show('v-dai');scrollTo(0,0);return}}
   if(m[2]==='kat'){const f=b.floors.find(x=>x.k===m[3]&&x.units.length);if(f){$('#katPage').innerHTML=katPage(b,f);crumb([...base,[f.n,'']]);show('v-kat');scrollTo(0,0);return}}
   if(!cur||cur.b!==b)buildBlock(b);
-  crumb([['Vaziyet','vaziyet'],[b.L+' Blok','']]);show('v-bld');
+  crumb([['Bloklar','vaziyet'],[b.L+' Blok','']]);show('v-bld');
 }
 
 /* ---- yakınlaşarak geçiş: bina → kat → daire ---- */

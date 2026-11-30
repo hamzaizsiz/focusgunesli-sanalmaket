@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Focus Güneşli · Sanal Maket</title>
+  <meta name="description" content="Focus Güneşli projesini blok, kat, daire ve oda oda inceleyin. İZEP İnşaat ve Barışan İnşaat işbirliğiyle.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23101820'/%3E%3Crect x='14' y='18' width='14' height='32' fill='%23f5c542'/%3E%3Crect x='34' y='26' width='16' height='24' fill='%23fff'/%3E%3C/svg%3E">
+</head>
+<body>
+  <!-- Tanıtım ekranı -->
+  <section id="intro" class="intro" aria-label="Tanıtım">
+    <div class="intro-bg" id="introBg"></div>
+    <div class="intro-content">
+      <div class="intro-logos" id="introLogos"></div>
+      <div class="intro-with">işbirliğiyle</div>
+    </div>
+    <button class="intro-skip" id="introSkip">Geç</button>
+  </section>
+
+  <!-- Üst bar -->
+  <header class="bar" id="bar">
+    <button class="brand" id="brand" aria-label="Ana ekrana dön">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name" id="brandName"></span>
+    </button>
+    <nav class="crumbs" id="crumbs" aria-label="Konum"></nav>
+    <div class="contact">
+      <button class="call" id="callBtn" aria-expanded="false" aria-controls="callBox">Fiyat için arayın</button>
+      <div class="call-box" id="callBox" hidden>
+        <a id="callPhone"></a>
+        <a id="callMail"></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="stage">
+    <!-- 1. Proje: iki blok -->
+    <section class="view" id="v-site" aria-label="Proje">
+      <div class="scene" id="scene"></div>
+      <div class="site-hint">
+        <h1>Bir blok seçin</h1>
+        <p>Bloğa tıklayın, katları ve daireleri inceleyin.</p>
+      </div>
+      <div class="daynight" role="group" aria-label="Görünüm">
+        <button data-mode="day" class="on">Gündüz</button>
+        <button data-mode="night">Gece</button>
+      </div>
+    </section>
+
+    <!-- 2. Blok cephesi -->
+    <section class="view" id="v-block" aria-label="Blok cephesi">
+      <div class="elev-wrap"><div class="elev" id="elev"></div></div>
+      <div class="floor-tip" id="floorTip" hidden></div>
+      <aside class="panel" id="blockPanel"></aside>
+      <div class="daynight" role="group" aria-label="Görünüm">
+        <button data-mode="day" class="on">Gündüz</button>
+        <button data-mode="night">Gece</button>
+      </div>
+    </section>
+
+    <!-- 3. Kat planı -->
+    <section class="view" id="v-floor" aria-label="Kat planı">
+      <div class="plan-wrap"><div class="plan" id="floorPlan"></div></div>
+      <aside class="panel" id="floorPanel"></aside>
+    </section>
+
+    <!-- 4. Daire planı -->
+    <section class="view" id="v-unit" aria-label="Daire planı">
+      <div class="plan-wrap"><div class="plan" id="unitPlan"></div></div>
+      <aside class="panel" id="unitPanel"></aside>
+    </section>
+
+    <!-- 5. Oda görseli -->
+    <section class="view" id="v-room" aria-label="Oda görseli">
+      <div class="room-media" id="roomMedia"></div>
+      <div class="room-cap" id="roomCap"></div>
+      <button class="arrow prev" id="roomPrev" aria-label="Önceki oda">‹</button>
+      <button class="arrow next" id="roomNext" aria-label="Sonraki oda">›</button>
+    </section>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

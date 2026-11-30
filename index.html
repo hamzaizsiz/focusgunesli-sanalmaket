@@ -1114,7 +1114,7 @@ body #s-bul .rbar select{border-radius:999px!important;color:#F2F0EC}
 <script>
 /* ===== Focus Güneşli: blok karşıdan görünüşleri ve kat bantları ===== */
 const FRONT={
- a:{d:'https://d2ol7oe51mr4n9.cloudfront.net/user_3MlHSdBv5tLabTZYUUS2JGqlMFo/d72a1306-6efc-4c90-98c1-3f31158adab0.jpg',n:'https://d2ol7oe51mr4n9.cloudfront.net/user_3MlHSdBv5tLabTZYUUS2JGqlMFo/780cd773-8a5f-44d2-b3a3-97a23930b7c5.jpg',vw:2688,vh:2016,box:1,left:925,right:1756,roofTop:663,groundTop:1623,groundBottom:1756,floors:12},
+ a:{d:'https://d2ol7oe51mr4n9.cloudfront.net/user_3MlHSdBv5tLabTZYUUS2JGqlMFo/06e81b67-ab71-4d0e-9efe-484003a9f082.jpg',n:'https://d2ol7oe51mr4n9.cloudfront.net/user_3MlHSdBv5tLabTZYUUS2JGqlMFo/99997a2c-6000-4de1-9f18-a28decc4b565.jpg',vw:1679,vh:1259,box:1,ls:.62,left:604,right:1075,roofTop:457,groundTop:1057,groundBottom:1172,floors:12},
  b:{d:'https://d2ol7oe51mr4n9.cloudfront.net/user_3MlHSdBv5tLabTZYUUS2JGqlMFo/13b57e38-8aa0-4f39-a263-e82c4d245cfd.jpg',n:'https://d2ol7oe51mr4n9.cloudfront.net/user_3MlHSdBv5tLabTZYUUS2JGqlMFo/1b9712d1-2e11-409d-a414-7046ecdff8e5.jpg',left:234,right:966,roofTop:387,groundTop:1350,groundBottom:1455,floors:10}};
 function siteImg(){const im=document.querySelector('#siteSvg image');if(im)im.setAttribute('href',document.body.classList.contains('night')?'img/exterior-night.jpg':'img/exterior-day.jpg')}
 let curFront=null;
@@ -1133,11 +1133,11 @@ function buildFront(b){
   document.getElementById('flSvg').setAttribute('preserveAspectRatio',F.box?'none':'xMidYMid meet');document.getElementById('v-bld').classList.toggle('fbox',!!F.box);curFront=F;layFront();requestAnimationFrame(layFront);setTimeout(layFront,80);
   const fh=(F.groundTop-F.roofTop)/F.floors,w=F.right-F.left;let s='';
   b.floors.forEach(f=>{if(!f.units.length)return;const n=f.k==='z'?0:+f.k;if(!n)return;const y=F.groundTop-n*fh;
-    const tx=F.right+24,ty=y+fh/2-26;
+    const L=F.ls||1,tx=F.right+24*L,ty=y+fh/2-26*L;
     s+=`<g class="fb" data-f="${f.k}" data-go="blok-${b.id}-kat-${f.k}" tabindex="0" role="link" aria-label="${n}. kat, ${f.units.length} daire">
       <rect x="${F.left}" y="${y}" width="${w}" height="${fh}"/>
-      <text class="fbn" x="${F.left-18}" y="${y+fh/2+10}">${n}</text>
-      <g class="fbt"><rect x="${tx}" y="${ty}" width="262" height="52" rx="26"/><text x="${tx+16}" y="${ty+35}">${n}. Kat <tspan>· ${f.units.length} daire</tspan></text></g></g>`});
+      <text class="fbn" x="${F.left-18*L}" y="${y+fh/2+10*L}" style="font-size:${28*L}px;stroke-width:${5*L}px">${n}</text>
+      <g class="fbt" transform="translate(${tx} ${ty}) scale(${L})"><rect x="0" y="0" width="262" height="52" rx="26"/><text x="16" y="35">${n}. Kat <tspan>· ${f.units.length} daire</tspan></text></g></g>`});
   document.getElementById('flSvg').innerHTML=s;
 }
 /* kat listesi ↔ bina üzerindeki kat bandı */

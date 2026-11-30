@@ -1123,7 +1123,7 @@ document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.tar
   const end=()=>{if(el.classList.contains('done'))return;clearTimeout(t);el.classList.add('done');setTimeout(()=>el.setAttribute('aria-hidden','true'),1200)};
   el.addEventListener('click',end);
   addEventListener('keydown',e=>{if(!el.classList.contains('done')&&(e.key==='Escape'||e.key==='Enter'))end()});
-  t=setTimeout(end,matchMedia('(prefers-reduced-motion: reduce)').matches?1000:2500)})();
+  t=setTimeout(end,matchMedia('(prefers-reduced-motion: reduce)').matches?1000:2000)})();
 </script>
 <script>
 {

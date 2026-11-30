@@ -100,7 +100,7 @@ function buildBlock(id, floors, ground, loftFloor) {
     });
     list.push({ floor: f, units });
   }
-  return { id, name: id + " Blok", floors, ground, floorList: list, front: { day: null, night: null } };
+  return { id, name: id + " Blok", floors, ground, floorList: list, front: null };
 }
 
 const BLOCKS = {
@@ -112,4 +112,24 @@ const BLOCKS = {
     ],
   }, 12),
   B: buildBlock("B", 10, { label: "Zemin kat · giriş holü", units: [] }, null),
+};
+
+// ---------------------------------------------------------------------
+// Blokların karşıdan görünüşleri (Higgsfield ile üretildi, gündüz + gece).
+// Koordinatlar 1200 x 1607 piksellik görsele göredir:
+// left/right: cephenin sol-sağ kenarı, roofTop: en üst katın üst çizgisi,
+// groundTop: zemin katın üst çizgisi, groundBottom: zemin katın alt çizgisi.
+// ---------------------------------------------------------------------
+const HF = "https://d2ol7oe51mr4n9.cloudfront.net/user_3MlHSdBv5tLabTZYUUS2JGqlMFo/";
+BLOCKS.A.front = {
+  day: HF + "6e6d8008-002d-4598-b60b-a7db91c5d8b1.jpg",
+  night: HF + "ddaefa58-42c5-4449-ae45-f9e5d13a89d3.jpg",
+  width: 1200, height: 1607,
+  left: 210, right: 990, roofTop: 297, groundTop: 1316, groundBottom: 1455,
+};
+BLOCKS.B.front = {
+  day: HF + "13b57e38-8aa0-4f39-a263-e82c4d245cfd.jpg",
+  night: HF + "1b9712d1-2e11-409d-a414-7046ecdff8e5.jpg",
+  width: 1200, height: 1607,
+  left: 234, right: 966, roofTop: 387, groundTop: 1350, groundBottom: 1455,
 };

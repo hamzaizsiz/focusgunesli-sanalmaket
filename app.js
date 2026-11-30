@@ -146,6 +146,35 @@
     return s + "</svg>";
   }
 
+  // Higgsfield'da üretilen karşıdan görünüş üzerine kat bantları
+  function elevImageSVG(b) {
+    const blk = BLOCKS[b], fr = blk.front;
+    const n = blk.floors;
+    const fh = (fr.groundTop - fr.roofTop) / n;
+    const w = fr.right - fr.left;
+    let s = `<svg viewBox="0 0 ${fr.width} ${fr.height}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${b} Blok karşıdan görünüş">
+      <image class="img-day${state.mode === "day" ? "" : " off"}" href="${esc(fr.day)}" width="${fr.width}" height="${fr.height}"/>
+      <image class="img-night${state.mode === "night" ? "" : " off"}" href="${esc(fr.night || fr.day)}" width="${fr.width}" height="${fr.height}"/>`;
+    const fs = Math.max(18, Math.min(30, fh * 0.42));
+    for (let f = n; f >= 1; f--) {
+      const y = fr.groundTop - f * fh;
+      const fl = getFloor(b, f);
+      s += `<g class="fl" data-f="${f}" tabindex="0" role="button" aria-label="${f}. Kat, ${fl.units.length} daire. Kat planını aç.">
+        <rect class="fl-hl" x="${fr.left}" y="${y}" width="${w}" height="${fh}"/>
+        <rect x="${fr.left}" y="${y}" width="${w}" height="${fh}" fill="transparent"/>
+        <text class="fl-no" x="${fr.left - 18}" y="${y + fh / 2 + fs * 0.36}" text-anchor="end" font-size="${fs}">${f}</text>
+      </g>`;
+    }
+    const gh = fr.groundBottom - fr.groundTop;
+    const click = blk.ground.units.length > 0;
+    s += `<g class="fl ground${click ? " click" : ""}" data-f="0" ${click ? 'tabindex="0" role="button"' : ""} aria-label="${esc(blk.ground.label)}">
+      <rect class="fl-hl" x="${fr.left}" y="${fr.groundTop}" width="${w}" height="${gh}"/>
+      <rect x="${fr.left}" y="${fr.groundTop}" width="${w}" height="${gh}" fill="transparent"/>
+      <text class="fl-no" x="${fr.left - 18}" y="${fr.groundTop + gh / 2 + fs * 0.36}" text-anchor="end" font-size="${fs}">Z</text>
+    </g>`;
+    return s + "</svg>";
+  }
+
   function floorPlanSVG(b, f) {
     let s = `<svg id="floorSvg" viewBox="0 0 1000 620" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${b} Blok ${floorLabel(f)} planı">
       <rect x="30" y="30" width="940" height="560" fill="#fff" stroke="#24323f" stroke-width="6"/>`;
@@ -229,12 +258,14 @@
     const d = $("scene").querySelector(".img-day"), n = $("scene").querySelector(".img-night");
     if (d && n) { d.classList.toggle("off", mode !== "day"); n.classList.toggle("off", mode !== "night"); }
     else if (state.view === "site") renderSite();
-    if (state.view === "block") renderBlock();
+    const ed = $("elev").querySelector(".img-day"), en = $("elev").querySelector(".img-night");
+    if (ed && en) { ed.classList.toggle("off", mode !== "day"); en.classList.toggle("off", mode !== "night"); }
+    else if (state.view === "block") renderBlock();
   }
 
   function renderBlock() {
     const b = state.block, blk = BLOCKS[b];
-    $("elev").innerHTML = elevSVG(b, state.mode);
+    $("elev").innerHTML = blk.front && blk.front.day ? elevImageSVG(b) : elevSVG(b, state.mode);
     const floors = [...blk.floorList].reverse();
     $("blockPanel").innerHTML = `
       <div class="kicker">${esc(PROJECT.name)}</div>

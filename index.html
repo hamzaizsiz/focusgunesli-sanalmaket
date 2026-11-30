@@ -863,13 +863,14 @@ body{background:#232729}
 .logo{gap:20px!important}
 .logo .fbrand{display:flex!important;flex-direction:column;align-items:center;gap:5px;padding:0!important;border:0!important}
 .logo .fbrand .flogo{height:34px!important}
-.logo .fbrand .fgun{display:block;height:auto!important;width:51px!important;max-width:none;filter:drop-shadow(0 1px 4px rgba(0,0,0,.45))!important;opacity:1!important}
+.logo .fbrand .fgun{display:block;width:51px;height:9.2px;overflow:visible;filter:drop-shadow(0 1px 3px rgba(0,0,0,.5))}
+.logo .fbrand .fgun text{font:500 17px Jost,Arial,sans-serif;fill:#E3242B}
 .logo .plogos{gap:12px!important;align-items:center!important}
 .logo .plogos .pl1{height:28px!important;transform:translateY(-3px)}
 .logo .plogos .pl2{height:19px!important}
 .logo .plogos .px{width:11px;height:11px;flex:none}
 .logo .plogos .px line{stroke:#fff;stroke-width:2.2;stroke-linecap:round}
-@media(max-width:900px){.logo{gap:12px!important}.logo .fbrand .flogo{height:26px!important}.logo .fbrand .fgun{width:39px!important}.logo .plogos .pl1{height:20px!important;transform:translateY(-2px)}.logo .plogos .pl2{height:14px!important}.logo .plogos .px{width:8px;height:8px}}
+@media(max-width:900px){.logo{gap:12px!important}.logo .fbrand .flogo{height:26px!important}.logo .fbrand .fgun{width:39px;height:7px}.logo .plogos .pl1{height:20px!important;transform:translateY(-2px)}.logo .plogos .pl2{height:14px!important}.logo .plogos .px{width:8px;height:8px}}
 @media(max-width:420px){.logo .plogos .pl1{height:16px!important}.logo .plogos .pl2{height:11px!important}.logo .plogos{gap:7px!important;padding-left:10px!important}}
 /* bina sınırında sarı filtre */
 .hs .ar{fill:rgba(255,195,107,0)!important;stroke:rgba(255,195,107,0)!important;stroke-width:3!important;stroke-linejoin:round;transition:fill .35s,stroke .35s}
@@ -877,26 +878,61 @@ body{background:#232729}
 .hs:hover .ar,.hs:focus-visible .ar,.hs.hl .ar{fill:rgba(255,195,107,.22)!important;stroke:rgba(255,195,107,.95)!important}
 .hs:hover .arg,.hs.hl .arg,.hs:focus-visible .arg{stroke:rgba(255,195,107,.55)}
 /* etiket kartı */
-.hs .ld{stroke:rgba(255,255,255,.8)!important;stroke-width:2!important}
-.hs .rg{fill:rgba(20,22,24,.4)!important;stroke:#fff!important;stroke-width:2!important}
+.hs .ld{stroke:rgba(255,255,255,.8)!important;stroke-width:1.5!important}
+.hs .rg{fill:rgba(20,22,24,.4)!important;stroke:#fff!important;stroke-width:1.5!important}
 .hs .dt{fill:#FFC36B!important}
 .hs .cd{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
-.hs:hover .cd,.hs.hl .cd{transform:translateY(-8px)}
-.hs .cb{fill:rgba(20,22,24,.78)!important;stroke:rgba(255,255,255,.22)!important;stroke-width:1.5!important;transition:stroke .3s,fill .3s}
-.hs:hover .cb,.hs.hl .cb{stroke:#FFC36B!important;fill:rgba(20,22,24,.9)!important}
+.hs:hover .cd,.hs.hl .cd{transform:translateY(-5px)}
+.hs .cb{fill:url(#glFill)!important;stroke:url(#glRim)!important;stroke-width:1.5!important;transition:stroke .3s}
+.hs:hover .cb,.hs.hl .cb{stroke:#FFC36B!important}
 .hs .bd{fill:#FFC36B}
-.hs .bl{fill:#1B1E20;font:600 34px Jost,sans-serif;text-anchor:middle}
-.hs .bk{fill:#F2F0EC;font:500 24px Jost,sans-serif;letter-spacing:.32em}
+.hs .bl{fill:#1B1E20;font:600 23px Jost,sans-serif;text-anchor:middle}
+.hs .bk{fill:#F2F0EC;font:500 16px Jost,sans-serif;letter-spacing:.3em}
 /* blok bilgisi kartı */
 .hs .info{opacity:0;transform:translateY(-10px);transition:opacity .3s,transform .35s cubic-bezier(.2,.7,.2,1);pointer-events:none}
 .hs:hover .info,.hs.hl .info,.hs:focus-visible .info{opacity:1;transform:none}
-.hs .ib2{fill:rgba(20,22,24,.86)!important;stroke:rgba(185,181,169,.4)!important;stroke-width:1.5!important}
+.hs .ib2{fill:url(#glFill)!important;stroke:url(#glRim)!important;stroke-width:1.5!important}
 .hs .dv{stroke:rgba(185,181,169,.35);stroke-width:1.5}
-.hs .nv{fill:#FFC36B;font:500 44px Jost,sans-serif;text-anchor:middle}
-.hs .nl{fill:rgba(242,240,236,.75);font:600 15px Jost,sans-serif;letter-spacing:.28em;text-anchor:middle}
+.hs .nv{fill:#FFC36B;font:500 28px Jost,sans-serif;text-anchor:middle}
+.hs .nl{fill:rgba(242,240,236,.75);font:600 10.5px Jost,sans-serif;letter-spacing:.26em;text-anchor:middle}
 .narrow .tg .cd,.narrow .tg .info{transform-box:fill-box}
-body.pan .hs .cd{transform-box:fill-box;transform-origin:50% 100%;transform:scale(.72)}body.pan .hs:hover .cd,body.pan .hs.hl .cd{transform:scale(.72) translateY(-8px)}
-body.pan .hs .info{transform-box:fill-box;transform-origin:50% 0}body.pan .hs:hover .info,body.pan .hs.hl .info{transform:scale(.8)}
+body.pan .hs .cd{transform-box:fill-box;transform-origin:50% 100%;transform:scale(.85)}body.pan .hs:hover .cd,body.pan .hs.hl .cd{transform:scale(.85) translateY(-5px)}
+
+/* ===== Cam kutu tasarımı (Instagram sıvı cam menü örneği) ===== */
+:root{--glass-bg:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.025)),rgba(26,29,31,.52);--glass-rim:rgba(255,255,255,.16);--glass-shadow:inset 0 1px 0 rgba(255,255,255,.24),inset 0 -1px 0 rgba(0,0,0,.28),0 12px 32px rgba(0,0,0,.38);--glass-blur:blur(20px) saturate(1.7)}
+/* kayan göstergeli gruplar: üst menü, gündüz/gece, blok seçimi, oda seçimi */
+body .glx{position:relative!important;display:inline-flex!important;align-items:center;gap:2px!important;padding:4px!important;border-radius:999px!important;background:var(--glass-bg)!important;border:1px solid var(--glass-rim)!important;box-shadow:var(--glass-shadow)!important;backdrop-filter:var(--glass-blur)!important;-webkit-backdrop-filter:var(--glass-blur)!important}
+body .glx>.gind{position:absolute;top:4px;bottom:4px;left:4px;width:0;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.26),rgba(255,255,255,.12));box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(0,0,0,.15),0 4px 14px rgba(0,0,0,.25);opacity:0;pointer-events:none;z-index:0;transition:left .5s cubic-bezier(.34,1.45,.55,1),width .5s cubic-bezier(.34,1.45,.55,1),opacity .25s,transform .25s}
+body .glx>.gind.mv{transform:scaleY(.88)}
+body .glx button{position:relative!important;z-index:1;background:none!important;border:0!important;box-shadow:none!important;border-radius:999px!important;text-shadow:none!important;color:rgba(242,240,236,.7)!important;transition:color .25s!important}
+body .glx button:hover{color:#fff!important}
+body .glx button.on{color:#fff!important;background:none!important}
+body .glx button::before,body .glx button::after{display:none!important}
+#tabs.glx{flex:0 1 auto!important;margin:0 auto!important;max-width:100%;overflow-x:auto}
+#tabs.glx button{height:38px!important;padding:0 18px!important}
+#tog.glx button{width:38px!important;height:34px!important}
+#tog.glx button.on{color:#FFC36B!important}
+.stops.glx button{padding:10px 20px!important}
+.rvchips.glx{max-width:100%;overflow-x:auto}
+.rvchips.glx button{height:36px!important;padding:0 16px!important}
+/* tekil cam kutular */
+body .ib,body .sx,body .btn:not(.wa),body .chip,body .dwa,body .frow,body .tile,body .ucard,body .cbox dl,body .rnav button,body .pvb,body #s-bul .rbar select{background:var(--glass-bg)!important;border:1px solid var(--glass-rim)!important;box-shadow:var(--glass-shadow)!important;backdrop-filter:var(--glass-blur)!important;-webkit-backdrop-filter:var(--glass-blur)!important}
+body .ib{border-radius:999px!important;color:#F2F0EC!important}
+body .ib.wa{padding:0 18px!important;gap:10px}
+body .ib.wa svg{color:#FFC36B}
+body #fsBtn{width:42px!important;height:42px!important}
+body .ib:hover,body .sx:hover,body .btn:not(.wa):hover,body .chip:hover,body .frow:hover,body .dwa:hover{border-color:rgba(255,195,107,.55)!important}
+body .sx{border-radius:999px!important}
+body .btn{border-radius:999px!important}
+body .btn.wa{box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 10px 26px rgba(255,195,107,.25)!important;border:0!important}
+body .chip{border-radius:999px!important}
+body .chip.on{background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,.12)),rgba(26,29,31,.5)!important;color:#fff!important;border-color:rgba(255,255,255,.3)!important}
+body .dwa{border-radius:22px!important}
+body .frow,body .tile,body .ucard{border-radius:18px!important}
+body .cbox dl{border-radius:22px!important}
+body .rnav button{border-radius:999px!important}
+body .pvb{border-radius:999px!important;border-style:solid!important}
+body #s-bul .rbar select{border-radius:999px!important;color:#F2F0EC}
 /* tanıtım ekranı yeni palet */
 .intro{background:#232729!important}
 .btn.wa,.wabtn{color:#1B1E20!important}.btn.wa:hover,.wabtn:hover{background:#FFD08A!important}
@@ -911,9 +947,9 @@ body.pan .hs .info{transform-box:fill-box;transform-origin:50% 0}body.pan .hs:ho
 .fb:hover rect,.fb.hl rect,.fb:focus-visible rect{fill:rgba(255,195,107,.38);stroke:#FFC36B}
 .fb .fbt{opacity:0;transition:opacity .15s;pointer-events:none}
 .fb:hover .fbt,.fb.hl .fbt,.fb:focus-visible .fbt{opacity:1}
-.fbt rect{fill:#FFC36B!important;stroke:none!important}
-.fbt text{fill:#1a1406;font:700 30px Jost,sans-serif}
-.fbt text tspan{font-weight:500}
+.fbt rect{fill:rgba(26,29,31,.8)!important;stroke:rgba(255,255,255,.32)!important;stroke-width:1.5px}
+.fbt text{fill:#F2F0EC;font:600 28px Jost,sans-serif}
+.fbt text tspan{font-weight:500;fill:#FFC36B}
 .fbn{fill:rgba(255,255,255,.9);font:600 28px Jost,sans-serif;text-anchor:end;paint-order:stroke;stroke:rgba(20,22,24,.7);stroke-width:5px;pointer-events:none}
 .fb:hover .fbn,.fb.hl .fbn{fill:#FFC36B}
 
@@ -951,7 +987,7 @@ body.pan .hs .info{transform-box:fill-box;transform-origin:50% 0}body.pan .hs:ho
   </div>
 </section>
 <header class="top">
-  <a class="logo" href="#vaziyet"><span class="fbrand"><img class="flogo" src="img/logo-focus.png" alt="Focus"><img class="fgun" src="img/gunesli.png" alt="Güneşli"></span><span class="plogos"><img class="pl1" src="img/logo-izyap.png" alt="İZYAP İnşaat"><svg class="px" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg><img class="pl2" src="img/logo-barisan.png" alt="Barışan İnşaat"></span></a>
+  <a class="logo" href="#vaziyet"><span class="fbrand"><img class="flogo" src="img/logo-focus.png" alt="Focus"><svg class="fgun" viewBox="0 0 100 18" role="img" aria-label="Güneşli"><text x="50" y="14.5" text-anchor="middle" textLength="99" lengthAdjust="spacingAndGlyphs">GÜNEŞLİ</text></svg></span><span class="plogos"><img class="pl1" src="img/logo-izyap.png" alt="İZYAP İnşaat"><svg class="px" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg><img class="pl2" src="img/logo-barisan.png" alt="Barışan İnşaat"></span></a>
   <nav class="tabs" id="tabs" aria-label="Ana başlıklar"><button data-tab="vaziyet">Vaziyet</button><button data-tab="bul">Daire listesi</button><button data-tab="yasam">Yaşam alanları</button><button data-tab="iletisim">İletişim</button></nav>
   <div class="right">
   <div class="tog" id="tog" role="group" aria-label="Gündüz / gece">
@@ -1058,7 +1094,7 @@ function buildFront(b){
     s+=`<g class="fb" data-f="${f.k}" data-go="blok-${b.id}-kat-${f.k}" tabindex="0" role="link" aria-label="${n}. kat, ${f.units.length} daire">
       <rect x="${F.left}" y="${y}" width="${w}" height="${fh}"/>
       <text class="fbn" x="${F.left-18}" y="${y+fh/2+10}">${n}</text>
-      <g class="fbt"><rect x="${tx}" y="${ty}" width="262" height="52" rx="6"/><text x="${tx+16}" y="${ty+35}">${n}. Kat <tspan>· ${f.units.length} daire</tspan></text></g></g>`});
+      <g class="fbt"><rect x="${tx}" y="${ty}" width="262" height="52" rx="26"/><text x="${tx+16}" y="${ty+35}">${n}. Kat <tspan>· ${f.units.length} daire</tspan></text></g></g>`});
   document.getElementById('flSvg').innerHTML=s;
 }
 /* kat listesi ↔ bina üzerindeki kat bandı */
@@ -1128,8 +1164,8 @@ const $=s=>document.querySelector(s);
 const pad=n=>String(n).padStart(2,'0');
 
 /* ---- vaziyet ---- */
-const SITE={a:{p:'811,177 950,7 1346,261 1323,280 1323,839 852,839 852,242',c:[1085,420]},b:{p:'1321,498 1421,445 1616,526 1602,540 1602,843 1328,843 1328,508',c:[1468,680]}};
-$('#hsLayer').innerHTML=`<defs><filter id="hsSh" x="-40%" y="-40%" width="180%" height="200%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000" flood-opacity=".5"/></filter><filter id="hsGlow" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="6"/></filter></defs>`+BL.map(b=>{const S=SITE[b.id],[cx,cy]=S.c,nf=b.floors.filter(f=>!/^b/.test(f.k)&&f.k!=='c'&&f.k!=='z').length;return `<g class="hs" data-b="${b.id}" data-go="blok-${b.id}" tabindex="0" role="link" aria-label="${b.L} Blok, ${b.units.length} daire, ${nf} kat"><polygon class="ar" points="${S.p}"/><polygon class="arg" points="${S.p}" filter="url(#hsGlow)"/><g class="tg" transform="translate(${cx} ${cy})"><line class="ld" x1="0" y1="-10" x2="0" y2="-46"/><circle class="rg" r="11"/><circle class="dt" r="5"/><g class="cd" filter="url(#hsSh)"><rect class="cb" x="-92" y="-130" width="184" height="84" rx="20"/><circle class="bd" cx="-50" cy="-88" r="26"/><text class="bl" x="-50" y="-76">${b.L}</text><text class="bk" x="-14" y="-82">BLOK</text></g><g class="info" filter="url(#hsSh)"><rect class="ib2" x="-150" y="28" width="300" height="96" rx="20"/><line class="dv" x1="0" y1="48" x2="0" y2="104"/><text class="nv" x="-75" y="82">${b.units.length}</text><text class="nl" x="-75" y="108">DAİRE</text><text class="nv" x="75" y="82">${nf}</text><text class="nl" x="75" y="108">KAT</text></g></g></g>`}).join('');
+const SITE={a:{p:'811,177 950,7 1346,261 1323,280 1323,839 852,839 852,242',c:[1085,420]},b:{p:'1319,496 1457,442 1500,454 1616,524 1601,534 1601,841 1330,841 1330,507 1319,502',c:[1468,690]}};
+$('#hsLayer').innerHTML=`<defs><filter id="hsSh" x="-40%" y="-40%" width="180%" height="220%"><feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#000" flood-opacity=".45"/></filter><filter id="hsGlow" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="6"/></filter><linearGradient id="glRim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity=".22"/></linearGradient><linearGradient id="glFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a5f62" stop-opacity=".62"/><stop offset="1" stop-color="#1c1f21" stop-opacity=".72"/></linearGradient></defs>`+BL.map(b=>{const S=SITE[b.id],[cx,cy]=S.c,nf=b.floors.filter(f=>!/^b/.test(f.k)&&f.k!=='c'&&f.k!=='z').length;return `<g class="hs" data-b="${b.id}" data-go="blok-${b.id}" tabindex="0" role="link" aria-label="${b.L} Blok, ${b.units.length} daire, ${nf} kat"><polygon class="ar" points="${S.p}"/><polygon class="arg" points="${S.p}" filter="url(#hsGlow)"/><g class="tg" transform="translate(${cx} ${cy})"><line class="ld" x1="0" y1="-8" x2="0" y2="-38"/><circle class="rg" r="8"/><circle class="dt" r="3.6"/><g class="cd" filter="url(#hsSh)"><rect class="cb" x="-62" y="-92" width="124" height="54" rx="27"/><circle class="bd" cx="-35" cy="-65" r="18"/><text class="bl" x="-35" y="-57">${b.L}</text><text class="bk" x="-9" y="-59">BLOK</text></g><g class="info" filter="url(#hsSh)"><rect class="ib2" x="-98" y="20" width="196" height="66" rx="33"/><line class="dv" x1="0" y1="34" x2="0" y2="72"/><text class="nv" x="-49" y="56">${b.units.length}</text><text class="nl" x="-49" y="74">DAİRE</text><text class="nv" x="49" y="56">${nf}</text><text class="nl" x="49" y="74">KAT</text></g></g></g>`}).join('');
 const bdesc=b=>{const nb=b.floors.filter(f=>/^b/.test(f.k)).length,ab=b.floors.filter(f=>!/^b/.test(f.k)&&f.k!=='c').length;return (nb?(nb>1?nb+' bodrum + ':'Bodrum + '):'')+'Zemin'+(ab>1?' + '+(ab-1)+' kat':'')};
 $('#siteList').innerHTML=BL.map(b=>`<button data-b="${b.id}" data-go="blok-${b.id}" title="${bdesc(b)}">${b.L} Blok</button>`).join('');
 function siteFit(){const n=innerWidth/innerHeight<1.15,sv=$('#siteSvg'),sc=$('#sscroll');sv.setAttribute('preserveAspectRatio','xMidYMid slice');sv.setAttribute('viewBox','0 0 2400 1018');document.body.classList.toggle('pan',n);if(n&&!sc.dataset.c){requestAnimationFrame(()=>{sc.scrollLeft=(sc.scrollWidth-sc.clientWidth)/2;sc.dataset.c=1})}if(!n)delete sc.dataset.c}
@@ -1422,6 +1458,26 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-tab]');if
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sheetOn)tab(null)});
 markTabs();
 }
+</script>
+
+<script>
+/* ===== Cam gruplar: seçili öğenin arkasında kayan cam damlası ===== */
+(()=>{
+ const SEL='#tabs,#tog,.stops,.rvchips';
+ function place(g,btn){const i=g.querySelector(':scope>.gind');if(!i)return;
+   if(!btn||!btn.offsetWidth){i.style.opacity=0;return}
+   const nl=btn.offsetLeft+'px',nw=btn.offsetWidth+'px';
+   if(i.style.left&&i.style.left!==nl){i.classList.add('mv');clearTimeout(i._t);i._t=setTimeout(()=>i.classList.remove('mv'),260)}
+   i.style.left=nl;i.style.width=nw;i.style.opacity=1}
+ function prep(){document.querySelectorAll(SEL).forEach(g=>{g.classList.add('glx');if(!g.querySelector(':scope>.gind')){const s=document.createElement('span');s.className='gind';g.prepend(s)}})}
+ function sync(){prep();document.querySelectorAll('.glx').forEach(g=>{if(!g.matches(':hover'))place(g,g.querySelector('button.on'))})}
+ let q=0;const later=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;sync()})};
+ new MutationObserver(later).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});
+ document.addEventListener('mouseover',e=>{const b=e.target.closest('.glx button');if(b)place(b.closest('.glx'),b)});
+ document.addEventListener('mouseout',e=>{const g=e.target.closest('.glx');if(g&&!g.contains(e.relatedTarget))place(g,g.querySelector('button.on'))});
+ addEventListener('resize',later);addEventListener('load',later);document.fonts&&document.fonts.ready.then(later);
+ sync();
+})();
 </script>
 </body>
 </html>

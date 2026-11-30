@@ -1012,6 +1012,14 @@ body #s-bul .rbar select{border-radius:999px!important;color:#F2F0EC}
 #flSvg .fb:hover .fbk circle,#flSvg .fb.hl .fbk circle{fill:#FFC36B;stroke:#FFC36B}
 #flSvg .fb:hover .fbk text,#flSvg .fb.hl .fbk text{fill:#1B1E20;font-weight:600}
 #flSvg .fb:hover .fbk line,#flSvg .fb.hl .fbk line{stroke:#FFC36B}
+
+/* kat planı görseli üzerinde daire bantları */
+.kimg.kov{width:fit-content!important;max-width:100%;margin:0 auto}
+.kimg.kov .pimg{display:block}
+.kimg .kovs{position:absolute;inset:0;width:100%;height:100%}
+.kovs .ku{cursor:pointer;outline:none}
+.kovs .ku polygon{fill:rgba(255,195,107,0);stroke:rgba(255,195,107,0);stroke-width:4;stroke-linejoin:round;vector-effect:non-scaling-stroke;transition:fill .2s,stroke .2s}
+.kovs .ku:hover polygon,.kovs .ku.hl polygon,.kovs .ku:focus-visible polygon{fill:rgba(255,195,107,.32);stroke:#FFC36B;stroke-width:2.5}
 </style>
 </head>
 <body>
@@ -1176,6 +1184,14 @@ const WA_SHOW='0850 303 43 44';   /* sitede görünen hali */
 const STATUS={};
 /* Gerçek plan/render dosyaları geldiğinde buraya yazın, örnek: {'A-3':'img/planlar/a-3.jpg'} (kat) ve {'A-12':'img/daireler/a-12.jpg'} (daire) */
 const FLOOR_IMG={};
+/* A blok tipik kat planı (1–12. katlar) ve plan üzerindeki daire alanları.
+   Daire sırası: 1 sol üst, 2 sol alt, 3 sağ alt, 4 sağ üst; her katta numaralar bu sırayla artar. */
+for(let k=1;k<=12;k++)FLOOR_IMG['A-'+k]='img/a-kat-plan.webp';
+const FLOOR_POLY={A:{w:1800,h:874,p:[
+  '35,45 385,45 385,22 700,22 700,45 902,45 902,440 35,440',
+  '10,440 355,440 355,515 628,515 628,835 10,835',
+  '1794,440 1449,440 1449,515 1176,515 1176,835 1794,835',
+  '1769,45 1419,45 1419,22 1104,22 1104,45 902,45 902,440 1769,440']}};
 /* ÖRNEK: başka bir projeye ait kat planı, yalnızca iç önizleme içindir. Yayından önce bu satırı '' yapın. */
 const SAMPLE_FLOOR='';
 const UNIT_IMG={};
@@ -1306,7 +1322,7 @@ function katPage(b,f){
     <ul class="klist">${f.units.map(u=>{const S=st(u);return `<li><a href="#blok-${b.id}-daire-${u.no}" data-u="${u.no}" class="${S==='satildi'?'sold':''}"><span class="n">Daire ${pad(u.no)}<i>${u.type}</i></span><span class="m">${S==='satildi'?'Satıldı':S==='opsiyon'?'Opsiyonlu':fmt(f.lower?u.lower.brut:u.tTop)+' m²'}</span></a></li>`}).join('')}</ul>
     <div class="kstep">${dn?`<a href="#blok-${b.id}-kat-${dn.k}">↓ ${dn.n}</a>`:'<span></span>'}${up?`<a href="#blok-${b.id}-kat-${up.k}">${up.n} ↑</a>`:'<span></span>'}</div>
   </div>
-  <div class="kplan">${fi?`<div class="kimg"><img class="pimg" src="${fi}" alt="${b.L} Blok ${f.n} plan görseli">${fi===SAMPLE_FLOOR?'<span class="snote">Örnek plan · başka bir projeye aittir, yayından önce kaldırılacak</span>':''}</div>`:plan(f)}</div>`;
+  <div class="kplan">${fi?`<div class="kimg${FLOOR_POLY[b.L]&&fi===FLOOR_IMG[b.L+'-'+f.k]?' kov':''}"><img class="pimg" src="${fi}" alt="${b.L} Blok ${f.n} plan görseli">${(()=>{const P=FLOOR_POLY[b.L];if(!P||fi!==FLOOR_IMG[b.L+'-'+f.k])return '';return `<svg class="kovs" viewBox="0 0 ${P.w} ${P.h}" preserveAspectRatio="none">${f.units.map((u,i)=>P.p[i]?`<g class="ku" data-u="${u.no}" data-go="blok-${b.id}-daire-${u.no}" tabindex="0" role="link" aria-label="Daire ${u.no}"><polygon points="${P.p[i]}"/></g>`:'').join('')}</svg>`})()}${fi===SAMPLE_FLOOR?'<span class="snote">Örnek plan · başka bir projeye aittir, yayından önce kaldırılacak</span>':''}</div>`:plan(f)}</div>`;
 }
 
 /* ---- daire ---- */

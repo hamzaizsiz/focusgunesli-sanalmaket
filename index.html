@@ -976,6 +976,20 @@ body #s-bul .rbar select{border-radius:999px!important;color:#F2F0EC}
 .intro-skip:hover{border-color:#FFC36B;background:rgba(255,195,107,.12)}
 @media(max-width:600px){.intro-logos{gap:16px}.intro-x{width:20px;height:20px}.intro-progress{bottom:40px;right:calc(5% + 80px)}.intro-skip{bottom:18px}}
 @media(prefers-reduced-motion:reduce){.intro *{animation-duration:.01ms!important}}
+
+/* rev: güneşli yazısı, bekleme videosu, üst logo hizası */
+.logo .fbrand .fgun{width:72px!important;height:17.3px!important}
+.fgun text,.afgun text{font:700 21px Arial,"Helvetica Neue",Helvetica,"Liberation Sans",sans-serif!important;fill:#E3242B!important}
+.attract video.s{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.attract .ov .afbrand{display:flex;flex-direction:column;align-items:center;gap:8px;margin:22px 0 26px}
+.attract .ov .afbrand img.aflogo{margin:0!important}
+.attract .ov .afgun{display:block;width:200px;height:48px;overflow:visible;filter:drop-shadow(0 2px 10px rgba(0,0,0,.5))}
+.logo .plogos{align-items:flex-end!important}
+.logo .plogos .pl2{height:17px!important}
+.logo .plogos .pl1{height:27.2px!important;transform:translateY(1.33px)!important}
+.logo .plogos .px{align-self:flex-end;margin-bottom:4px}
+@media(max-width:900px){.logo .fbrand .fgun{width:54px!important;height:13px!important}.logo .plogos .pl2{height:13px!important}.logo .plogos .pl1{height:20.8px!important;transform:translateY(1px)!important}.logo .plogos .px{margin-bottom:3px}.attract .ov .afgun{width:150px;height:36px}}
+@media(max-width:420px){.logo .plogos .pl2{height:10px!important}.logo .plogos .pl1{height:16px!important;transform:translateY(.78px)!important}.logo .plogos .px{margin-bottom:1.5px}}
 </style>
 </head>
 <body>
@@ -986,7 +1000,7 @@ body #s-bul .rbar select{border-radius:999px!important;color:#F2F0EC}
   </div>
 </section>
 <header class="top">
-  <a class="logo" href="#vaziyet"><span class="fbrand"><img class="flogo" src="img/logo-focus.png" alt="Focus"><svg class="fgun" viewBox="0 0 100 18" role="img" aria-label="Güneşli"><text x="50" y="14.5" text-anchor="middle" textLength="99" lengthAdjust="spacingAndGlyphs">GÜNEŞLİ</text></svg></span><span class="plogos"><img class="pl1" src="img/logo-izyap.png" alt="İZYAP İnşaat"><svg class="px" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg><img class="pl2" src="img/logo-barisan.png" alt="Barışan İnşaat"></span></a>
+  <a class="logo" href="#vaziyet"><span class="fbrand"><img class="flogo" src="img/logo-focus.png" alt="Focus"><svg class="fgun" viewBox="0 0 100 24" role="img" aria-label="Güneşli"><text x="50" y="19" text-anchor="middle" textLength="97" lengthAdjust="spacing">GÜNEŞLİ</text></svg></span><span class="plogos"><img class="pl1" src="img/logo-izyap.png" alt="İZYAP İnşaat"><svg class="px" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg><img class="pl2" src="img/logo-barisan.png" alt="Barışan İnşaat"></span></a>
   <nav class="tabs" id="tabs" aria-label="Ana başlıklar"><button data-tab="vaziyet">Vaziyet</button><button data-tab="bul">Daire listesi</button><button data-tab="yasam">Yaşam alanları</button><button data-tab="iletisim">İletişim</button></nav>
   <div class="right">
   <div class="tog" id="tog" role="group" aria-label="Gündüz / gece">
@@ -1074,7 +1088,7 @@ body #s-bul .rbar select{border-radius:999px!important;color:#F2F0EC}
   <div class="rvt"></div><div class="rvarrs"></div>
   <div class="rvbar"><button class="rvback" data-rvclose>← Daire planına dön</button><div class="rvchips"></div></div>
   <p class="rvnote">Temsili iç mekân görselidir.</p></div>
-<div class="attract" id="attract"><div class="ov"><div class="alg"><img src="img/logo-izyap.png" alt="İZYAP İnşaat"><img src="img/logo-barisan.png" alt="Barışan İnşaat"></div><img class="aflogo" src="img/logo-focus.png" alt="Focus"><p>Keşfetmek için dokunun</p></div></div>
+<div class="attract" id="attract"><div class="ov"><div class="alg"><img src="img/logo-izyap.png" alt="İZYAP İnşaat"><img src="img/logo-barisan.png" alt="Barışan İnşaat"></div><span class="afbrand"><img class="aflogo" src="img/logo-focus.png" alt="Focus"><svg class="afgun" viewBox="0 0 100 24" role="img" aria-label="Güneşli"><text x="50" y="19" text-anchor="middle" textLength="97" lengthAdjust="spacing">GÜNEŞLİ</text></svg></span><p>Keşfetmek için dokunun</p></div></div>
 
 
 <script>
@@ -1445,7 +1459,7 @@ $('#fsBtn').onclick=async()=>{
 };
 D.addEventListener('fullscreenchange',()=>$('#fsBtn').classList.toggle('on',!!FE()));
 let idleT,ai=0,aT;
-function attract(on){const a=$('#attract');if(on){if(!a.querySelector('img.s'))a.insertAdjacentHTML('afterbegin',GALI.map(f=>`<img class="s" src="${f}" alt="">`).join(''));a.classList.add('on');const step=()=>{const im=a.querySelectorAll('img.s');im.forEach((x,j)=>x.classList.toggle('on',j===ai%im.length));ai++;aT=setTimeout(step,6000)};step()}else{a.classList.remove('on');clearTimeout(aT)}}
+function attract(on){const a=$('#attract');if(on){if(!a.querySelector('video.s'))a.insertAdjacentHTML('afterbegin','<video class="s on" src="img/bekleme.mp4" muted loop playsinline preload="auto" aria-hidden="true"></video>');a.classList.add('on');const v=a.querySelector('video.s');try{v.currentTime=0;const p=v.play();p&&p.catch(()=>{})}catch(e){}}else{a.classList.remove('on');const v=a.querySelector('video.s');if(v)v.pause()}}
 function bump(){clearTimeout(idleT);idleT=setTimeout(()=>{tab(null);location.hash='vaziyet';attract(true)},IDLE_SEC*1000)}
 ['pointerdown','keydown','wheel'].forEach(ev=>addEventListener(ev,()=>{if($('#attract').classList.contains('on'))attract(false);bump()},{passive:true,capture:true}));bump();
 

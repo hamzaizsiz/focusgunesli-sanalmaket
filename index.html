@@ -1003,6 +1003,15 @@ body #s-bul .rbar select{border-radius:999px!important;color:#F2F0EC}
 #s-konum .two>div:first-child{display:flex;flex-direction:column}
 #s-konum .places{flex:1;display:flex;flex-direction:column}
 #s-konum .places li{flex:1}
+
+/* kat numaraları: sade cam daireler */
+#flSvg .fbk{pointer-events:none}
+#flSvg .fbk circle{fill:rgba(26,29,31,.55);stroke:rgba(255,255,255,.28);transition:fill .2s,stroke .2s}
+#flSvg .fbk text{fill:#F2F0EC;font-family:Jost,sans-serif;font-weight:500;text-anchor:middle;letter-spacing:.02em;transition:fill .2s}
+#flSvg .fbk line{stroke:rgba(255,255,255,.22);transition:stroke .2s}
+#flSvg .fb:hover .fbk circle,#flSvg .fb.hl .fbk circle{fill:#FFC36B;stroke:#FFC36B}
+#flSvg .fb:hover .fbk text,#flSvg .fb.hl .fbk text{fill:#1B1E20;font-weight:600}
+#flSvg .fb:hover .fbk line,#flSvg .fb.hl .fbk line{stroke:#FFC36B}
 </style>
 </head>
 <body>
@@ -1114,7 +1123,9 @@ body #s-bul .rbar select{border-radius:999px!important;color:#F2F0EC}
 <script>
 /* ===== Focus Güneşli: blok karşıdan görünüşleri ve kat bantları ===== */
 const FRONT={
- a:{d:'https://d2ol7oe51mr4n9.cloudfront.net/user_3MlHSdBv5tLabTZYUUS2JGqlMFo/d72a1306-6efc-4c90-98c1-3f31158adab0.jpg',n:'https://d2ol7oe51mr4n9.cloudfront.net/user_3MlHSdBv5tLabTZYUUS2JGqlMFo/780cd773-8a5f-44d2-b3a3-97a23930b7c5.jpg',vw:2688,vh:2016,box:1,left:925,right:1756,roofTop:663,groundTop:1623,groundBottom:1756,floors:12},
+ a:{d:'https://d2ol7oe51mr4n9.cloudfront.net/user_3MlHSdBv5tLabTZYUUS2JGqlMFo/d72a1306-6efc-4c90-98c1-3f31158adab0.jpg',n:'https://d2ol7oe51mr4n9.cloudfront.net/user_3MlHSdBv5tLabTZYUUS2JGqlMFo/780cd773-8a5f-44d2-b3a3-97a23930b7c5.jpg',vw:2688,vh:2016,box:1,left:925,right:1756,roofTop:663,groundTop:1623,groundBottom:1756,floors:12,
+   /* kat sınırları (12. kattan 1. kata, üst kenarlar) + 1. katın alt kenarı; renderdan ölçüldü */
+   rows:[165,296,377,457,538,615,696,773,855,934,1013,1070,1127].map(y=>y+496)},
  b:{d:'https://d2ol7oe51mr4n9.cloudfront.net/user_3MlHSdBv5tLabTZYUUS2JGqlMFo/13b57e38-8aa0-4f39-a263-e82c4d245cfd.jpg',n:'https://d2ol7oe51mr4n9.cloudfront.net/user_3MlHSdBv5tLabTZYUUS2JGqlMFo/1b9712d1-2e11-409d-a414-7046ecdff8e5.jpg',left:234,right:966,roofTop:387,groundTop:1350,groundBottom:1455,floors:10}};
 function siteImg(){const im=document.querySelector('#siteSvg image');if(im)im.setAttribute('href',document.body.classList.contains('night')?'img/exterior-night.jpg':'img/exterior-day.jpg')}
 let curFront=null;
@@ -1132,12 +1143,14 @@ function buildFront(b){
   document.getElementById('flSvg').setAttribute('viewBox',`0 0 ${F.vw||1200} ${F.vh||1607}`);
   document.getElementById('flSvg').setAttribute('preserveAspectRatio',F.box?'none':'xMidYMid meet');document.getElementById('v-bld').classList.toggle('fbox',!!F.box);curFront=F;layFront();requestAnimationFrame(layFront);setTimeout(layFront,80);
   const fh=(F.groundTop-F.roofTop)/F.floors,w=F.right-F.left;let s='';
-  b.floors.forEach(f=>{if(!f.units.length)return;const n=f.k==='z'?0:+f.k;if(!n)return;const y=F.groundTop-n*fh;
-    const tx=F.right+24,ty=y+fh/2-26;
+  const NF=F.floors;
+  b.floors.forEach(f=>{if(!f.units.length)return;const n=f.k==='z'?0:+f.k;if(!n)return;
+    let y,hh;if(F.rows){const k=NF-n;y=F.rows[k];hh=F.rows[k+1]-y}else{y=F.groundTop-n*fh;hh=fh}
+    const L=F.ls||1,cy=y+hh/2,cx=F.left-40*L,r=19*L,tx=F.right+24*L,ty=cy-26*L;
     s+=`<g class="fb" data-f="${f.k}" data-go="blok-${b.id}-kat-${f.k}" tabindex="0" role="link" aria-label="${n}. kat, ${f.units.length} daire">
-      <rect x="${F.left}" y="${y}" width="${w}" height="${fh}"/>
-      <text class="fbn" x="${F.left-18}" y="${y+fh/2+10}">${n}</text>
-      <g class="fbt"><rect x="${tx}" y="${ty}" width="262" height="52" rx="26"/><text x="${tx+16}" y="${ty+35}">${n}. Kat <tspan>· ${f.units.length} daire</tspan></text></g></g>`});
+      <rect class="fbr" x="${F.left}" y="${y}" width="${w}" height="${hh}"/>
+      <g class="fbk"><line x1="${cx+r}" y1="${cy}" x2="${F.left-4*L}" y2="${cy}" style="stroke-width:${1.6*L}px"/><circle cx="${cx}" cy="${cy}" r="${r}" style="stroke-width:${1.5*L}px"/><text x="${cx}" y="${cy+6.4*L}" style="font-size:${18*L}px">${n}</text></g>
+      <g class="fbt" transform="translate(${tx} ${ty}) scale(${L})"><rect x="0" y="0" width="262" height="52" rx="26"/><text x="16" y="35">${n}. Kat <tspan>· ${f.units.length} daire</tspan></text></g></g>`});
   document.getElementById('flSvg').innerHTML=s;
 }
 /* kat listesi ↔ bina üzerindeki kat bandı */

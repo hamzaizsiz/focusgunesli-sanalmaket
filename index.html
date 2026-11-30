@@ -1008,7 +1008,7 @@ body #s-bul .rbar select{border-radius:999px!important;color:#F2F0EC}
 </section>
 <header class="top">
   <a class="logo" href="#vaziyet"><span class="fbrand"><img class="flogo" src="img/logo-focus.png" alt="Focus"><svg class="fgun" viewBox="0 0 100 24" role="img" aria-label="Güneşli"><text x="50" y="19" text-anchor="middle" textLength="97" lengthAdjust="spacing">GÜNEŞLİ</text></svg></span><span class="plogos"><img class="pl1" src="img/logo-izyap.png" alt="İZYAP İnşaat"><svg class="px" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg><img class="pl2" src="img/logo-barisan.png" alt="Barışan İnşaat"></span></a>
-  <nav class="tabs" id="tabs" aria-label="Ana başlıklar"><button data-tab="vaziyet">Vaziyet</button><button data-tab="bul">Daire listesi</button><button data-tab="yasam">Yaşam alanları</button><button data-tab="iletisim">İletişim</button></nav>
+  <nav class="tabs" id="tabs" aria-label="Ana başlıklar"><button data-tab="vaziyet">Vaziyet</button><button data-tab="bul">Daire listesi</button><button data-tab="yasam">Yaşam alanları</button><button data-tab="konum">Konum</button><button data-tab="iletisim">İletişim</button></nav>
   <div class="right">
   <div class="tog" id="tog" role="group" aria-label="Gündüz / gece">
     <button class="on" data-m="d" aria-label="Gündüz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
@@ -1067,8 +1067,16 @@ body #s-bul .rbar select{border-radius:999px!important;color:#F2F0EC}
   <div class="flist" id="fList"></div>
 </div></section>
 
-<!-- KONUM: konum bilgisi gelince eklenecek -->
-<section class="sheet" id="s-konum" aria-label="Konum"><div class="sin"><ul class="places" id="places"></ul><div class="map"><svg id="mapSvg" viewBox="0 0 600 600"></svg></div></div></section>
+<!-- KONUM -->
+<section class="sheet" id="s-konum" aria-label="Konum"><div class="sin">
+  <div class="shead"><div><p class="kick">Konum</p><h2>Ulaşımın merkezinde, <em>Güneşli'de.</em></h2><p style="margin-top:12px">Focus Güneşli, İstanbul Bağcılar'da yer alıyor. Metro istasyonu yürüme mesafesinde; Mall of Istanbul yaklaşık 5 dakika, İstanbul Havalimanı yaklaşık 40 dakika uzaklıkta.</p></div><button class="sx" data-close aria-label="Kapat">×</button></div>
+  <div class="two">
+    <div><ul class="places" id="places"></ul>
+      <div class="addr"><b>Proje adresi</b><br>Güneşli, Bağcılar / İstanbul</div>
+      <p class="note">Süreler yaklaşıktır; şemadaki yönler temsilidir. <a href="https://www.google.com/maps/search/?api=1&query=G%C3%BCne%C5%9Fli+Ba%C4%9Fc%C4%B1lar+%C4%B0stanbul" target="_blank" rel="noopener" style="color:var(--sky);font-weight:600">Haritada aç</a></p></div>
+    <div class="map"><svg id="mapSvg" viewBox="0 0 600 600" role="img" aria-label="Yakın çevre şeması"></svg></div>
+  </div>
+</div></section>
 
 <!-- ÖDEME -->
 <section class="sheet" id="s-odeme" aria-label="Ödeme planı"><div class="sin">
@@ -1435,12 +1443,12 @@ $('#minA').addEventListener('input',e=>{F.minA=+e.target.value;renderFinder()});
 $('#sort').addEventListener('change',e=>{F.sort=e.target.value;renderFinder()});
 $('#reset').onclick=()=>{Object.assign(F,{type:'all',block:'all',floor:'all',minA:100});$('#minA').value=100;renderFinder()};
 
-/* konum */
-const PL=[];
+/* konum: [ad, açıklama, süre, şemadaki halka (dk), yön açısı] */
+const PL=[['Metro istasyonu','Raylı sistem bağlantısı','~2 dk',2,60],['Okul','Eğitim','~2 dk',2,200],['Cami','İbadet','~2 dk',1.6,300],['Ana cadde ve otoyol','Şehir içi bağlantı','~3 dk',3.2,215],['Üniversite','Eğitim','~4 dk',4,25],['Hastane','Sağlık','~4 dk',4,250],['Mall of Istanbul','Alışveriş','~5 dk',4.8,122],['İstanbul Havalimanı','Ulaşım','~40 dk',5,330]];
 $('#places').innerHTML=PL.map((p,i)=>`<li><i>${pad(i+1)}</i><div><b>${p[0]}</b><small>${p[1]}</small></div><span>${p[2]}</span></li>`).join('');
-(()=>{const C=300,R=k=>40+k*48;let s=[1,2,3,4,5].map(k=>`<circle class="ring" cx="${C}" cy="${C}" r="${R(k)}"/><text class="rl" x="${C+5}" y="${C-R(k)-5}">${k} km</text>`).join('');
-  s+=PL.map((p,i)=>{const a=p[4]*Math.PI/180,x=C+Math.cos(a)*R(p[3]),y=C-Math.sin(a)*R(p[3]),right=(Math.cos(a)>=0)!==(p[3]>3);return `<g class="pl"><circle cx="${x}" cy="${y}" r="7"/><text x="${x+(right?12:-12)}" y="${y+4}" text-anchor="${right?'start':'end'}">${pad(i+1)} ${p[0].replace('Çanakkale ','')}</text></g>`}).join('');
-  s+=`<circle cx="${C}" cy="${C}" r="36" fill="#232729" stroke="#fff" stroke-width="2"/><circle cx="${C}" cy="${C}" r="50" fill="none" stroke="#FFC36B" stroke-width="3" opacity=".6"/><text x="${C}" y="${C-2}" text-anchor="middle" fill="#fff" style="font:700 11px Jost,sans-serif;letter-spacing:.12em">FOCUS</text><text x="${C}" y="${C+13}" text-anchor="middle" fill="#ff3b47" style="font:700 10px Jost,sans-serif;letter-spacing:.12em">GÜNEŞLİ</text>`;
+(()=>{const C=300,R=k=>40+k*48;let s=[1,2,3,4,5].map(k=>`<circle class="ring" cx="${C}" cy="${C}" r="${R(k)}"/><text class="rl" x="${C+5}" y="${C-R(k)-5}">${k===5?'5+ dk':k+' dk'}</text>`).join('');
+  s+=PL.map((p,i)=>{const a=p[4]*Math.PI/180,x=C+Math.cos(a)*R(p[3]),y=C-Math.sin(a)*R(p[3]),right=(Math.cos(a)>=0)!==(p[3]>3);return `<g class="pl"><circle cx="${x}" cy="${y}" r="7"/><text x="${x+(right?12:-12)}" y="${y+4}" text-anchor="${right?'start':'end'}">${pad(i+1)} ${p[0]}</text></g>`}).join('');
+  s+=`<circle cx="${C}" cy="${C}" r="38" fill="#232729" stroke="#FFC36B" stroke-width="2"/><circle cx="${C}" cy="${C}" r="52" fill="none" stroke="#FFC36B" stroke-width="2" opacity=".45"/><text x="${C}" y="${C-1}" text-anchor="middle" fill="#fff" style="font:700 12px Jost,sans-serif;letter-spacing:.14em">FOCUS</text><text x="${C}" y="${C+14}" text-anchor="middle" fill="#E3242B" style="font:700 9.5px Arial,sans-serif;letter-spacing:.06em">GÜNEŞLİ</text>`;
   $('#mapSvg').innerHTML=s})();
 
 /* ödeme */

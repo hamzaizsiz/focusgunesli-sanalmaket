@@ -200,12 +200,36 @@
   // Görünümleri çiz
   // ------------------------------------------------------------------
   function renderSite() {
-    const img = PROJECT.exterior[state.mode];
-    $("scene").innerHTML = img ? `<img src="${esc(img)}" alt="Focus Güneşli genel görünüm">` : sceneSVG(state.mode);
+    const ex = PROJECT.exterior;
+    if (!ex.day) {
+      $("scene").innerHTML = sceneSVG(state.mode);
+    } else {
+      const areas = Object.entries(ex.areas).map(([b, pts]) => {
+        const [lx, ly] = ex.labels[b];
+        return `<g class="area blk" data-b="${b}" tabindex="0" role="button" aria-label="${b} Blok, zemin + ${BLOCKS[b].floors} kat. İncelemek için seçin.">
+          <polygon points="${pts}"/>
+          <g class="pill"><rect x="${lx - 92}" y="${ly - 34}" width="184" height="68" rx="34" fill="#101820" fill-opacity=".88" stroke="#f5c542" stroke-width="2"/>
+          <text x="${lx}" y="${ly + 11}" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="30" font-weight="700" fill="#f5c542">${b} Blok</text></g>
+        </g>`;
+      }).join("");
+      $("scene").innerHTML = `
+        <img class="img-day${state.mode === "day" ? "" : " off"}" src="${esc(ex.day)}" alt="${esc(PROJECT.name)} gündüz görünüm, solda A Blok, sağda B Blok">
+        <img class="img-night${state.mode === "night" ? "" : " off"}" src="${esc(ex.night || ex.day)}" alt="${esc(PROJECT.name)} gece görünüm" loading="lazy">
+        <svg viewBox="0 0 ${ex.width} ${ex.height}" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">${areas}</svg>`;
+    }
     $("scene").querySelectorAll(".blk").forEach((g) => {
       g.addEventListener("click", () => enterBlock(g.dataset.b, g));
       g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); enterBlock(g.dataset.b, g); } });
     });
+  }
+
+  function setMode(mode) {
+    state.mode = mode;
+    document.querySelectorAll(".daynight button").forEach((x) => x.classList.toggle("on", x.dataset.mode === mode));
+    const d = $("scene").querySelector(".img-day"), n = $("scene").querySelector(".img-night");
+    if (d && n) { d.classList.toggle("off", mode !== "day"); n.classList.toggle("off", mode !== "night"); }
+    else if (state.view === "site") renderSite();
+    if (state.view === "block") renderBlock();
   }
 
   function renderBlock() {
@@ -447,12 +471,7 @@
   callBtn.addEventListener("click", (e) => { e.stopPropagation(); callBox.hidden = !callBox.hidden; callBtn.setAttribute("aria-expanded", String(!callBox.hidden)); });
   document.addEventListener("click", (e) => { if (!callBox.hidden && !callBox.contains(e.target)) { callBox.hidden = true; callBtn.setAttribute("aria-expanded", "false"); } });
 
-  document.querySelectorAll(".daynight button").forEach((btn) => btn.addEventListener("click", () => {
-    state.mode = btn.dataset.mode;
-    document.querySelectorAll(".daynight button").forEach((x) => x.classList.toggle("on", x.dataset.mode === state.mode));
-    if (state.view === "site") renderSite();
-    if (state.view === "block") renderBlock();
-  }));
+  document.querySelectorAll(".daynight button").forEach((btn) => btn.addEventListener("click", () => setMode(btn.dataset.mode)));
 
   $("roomPrev").addEventListener("click", () => stepRoom(-1));
   $("roomNext").addEventListener("click", () => stepRoom(1));
@@ -465,26 +484,26 @@
   window.addEventListener("resize", hideTip);
 
   // Tanıtım ekranı
-  $("introLogos").innerHTML = PROJECT.partners.map((p) => {
-    if (p.logo) return `<div class="intro-logo"><img src="${esc(p.logo)}" alt="${esc(p.name)}"></div>`;
-    const [main, ...rest] = p.name.split(" ");
-    return `<div class="intro-logo"><div class="word">${esc(main)}<small>${esc(rest.join(" "))}</small></div></div>`;
-  }).join("");
-  const bgImg = PROJECT.introImage || PROJECT.exterior.night || PROJECT.exterior.day;
-  if (bgImg) $("introBg").style.backgroundImage = `url("${bgImg}")`;
-  else $("introBg").innerHTML = sceneSVG("night", "i");
-  const introSvg = $("introBg").querySelector("svg");
-  if (introSvg) { introSvg.style.width = "100%"; introSvg.style.height = "100%"; introSvg.setAttribute("aria-hidden", "true"); introSvg.querySelectorAll(".blk").forEach((g) => { ["tabindex", "role", "class", "aria-label"].forEach((a) => g.removeAttribute(a)); g.querySelectorAll(".blk-hl").forEach((h) => h.remove()); }); }
+  const INTRO_MS = 5400;
+  const [p1, p2] = PROJECT.partners;
+  const logoHTML = (p, cls) => p.logo ? `<img class="${cls}" src="${esc(p.logo)}" alt="${esc(p.name)}">` : `<span class="${cls}" style="font-size:28px;font-weight:700">${esc(p.name)}</span>`;
+  $("introLogos").innerHTML = logoHTML(p1, "l1") +
+    `<svg class="intro-x" viewBox="0 0 24 24" aria-hidden="true"><line x1="2" y1="2" x2="22" y2="22"/><line x1="22" y1="2" x2="2" y2="22"/></svg>` +
+    logoHTML(p2, "l2");
+  $("introWith").textContent = PROJECT.partnerLine;
+  $("intro").style.setProperty("--intro-ms", (INTRO_MS - 200) + "ms");
 
   let introTimer;
   function endIntro() {
+    if ($("intro").classList.contains("done")) return;
     clearTimeout(introTimer);
     $("intro").classList.add("done");
-    setTimeout(() => { $("intro").setAttribute("aria-hidden", "true"); }, 900);
+    $("v-site").classList.add("enter");
+    setTimeout(() => { $("intro").setAttribute("aria-hidden", "true"); $("v-site").classList.remove("enter"); }, 1700);
   }
   $("intro").addEventListener("click", endIntro);
   $("introSkip").addEventListener("click", (e) => { e.stopPropagation(); endIntro(); });
-  introTimer = setTimeout(endIntro, reduced ? 1500 : 4200);
+  introTimer = setTimeout(endIntro, reduced ? 1500 : INTRO_MS);
 
   renderSite();
   show("site");

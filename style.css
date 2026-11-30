@@ -21,22 +21,28 @@ a { color: inherit; }
 h1, h2, h3 { margin: 0; line-height: 1.1; font-weight: 700; }
 
 /* ---------- Tanıtım ---------- */
-.intro { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: #0b1119; transition: opacity .9s ease, visibility 0s linear .9s; cursor: pointer; }
-.intro.done { opacity: 0; visibility: hidden; }
-.intro-bg { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: .55; filter: blur(2px); transform: scale(1.04); animation: introBg 6s ease-out both; }
-.intro-bg::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(11,17,25,.55), rgba(11,17,25,.92)); }
-@keyframes introBg { from { transform: scale(1.12); } to { transform: scale(1.02); } }
+.intro { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: #04101b; transition: opacity 1s ease, transform 1.2s cubic-bezier(.6,0,.3,1), visibility 0s linear 1.2s; cursor: pointer; }
+.intro.done { opacity: 0; transform: scale(1.04); visibility: hidden; }
 .intro-content { position: relative; text-align: center; padding: 24px; }
-.intro-logos { display: flex; align-items: center; justify-content: center; gap: clamp(28px, 7vw, 96px); flex-wrap: wrap; }
-.intro-logo { opacity: 0; transform: translateY(14px); animation: rise .9s ease forwards; }
-.intro-logo:nth-child(2) { animation-delay: .35s; }
-.intro-logo img { display: block; max-height: 96px; max-width: 280px; }
-.intro-logo .word { font-size: clamp(26px, 4vw, 44px); font-weight: 700; letter-spacing: .01em; }
-.intro-logo .word small { display: block; font-size: .42em; font-weight: 500; color: var(--muted); letter-spacing: .08em; margin-top: 4px; }
-.intro-with { margin-top: 26px; font-size: clamp(17px, 1.8vw, 21px); color: var(--muted); opacity: 0; animation: rise .9s ease 1s forwards; }
-@keyframes rise { to { opacity: 1; transform: none; } }
-.intro-skip { position: absolute; right: 24px; bottom: 24px; padding: 10px 18px; min-height: 44px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); }
-.intro-skip:hover { color: var(--text); border-color: var(--muted); }
+.intro-logos { display: flex; align-items: center; justify-content: center; gap: clamp(28px, 4vw, 56px); }
+.intro-logos img { display: block; height: clamp(40px, 6vw, 64px); width: auto; opacity: 0; filter: blur(6px); }
+.intro-logos img.l1 { animation: logoL 1.1s cubic-bezier(.2,.7,.2,1) .35s forwards; }
+.intro-logos img.l2 { height: clamp(36px, 5.4vw, 58px); animation: logoR 1.1s cubic-bezier(.2,.7,.2,1) 1.05s forwards; }
+@keyframes logoL { from { opacity: 0; transform: translateX(-28px); filter: blur(6px); } to { opacity: 1; transform: none; filter: blur(0); } }
+@keyframes logoR { from { opacity: 0; transform: translateX(28px); filter: blur(6px); } to { opacity: 1; transform: none; filter: blur(0); } }
+.intro-x { width: 28px; height: 28px; flex: none; }
+.intro-x line { stroke: #c9a96e; stroke-width: 1.4; stroke-dasharray: 34; stroke-dashoffset: 34; }
+.intro-x line:first-child { animation: draw .5s ease .8s forwards; }
+.intro-x line:last-child { animation: draw .5s ease .95s forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.intro-with { margin-top: 22px; font: italic 500 clamp(26px, 3vw, 36px)/1 "Cormorant Garamond", Georgia, serif; color: #c9a96e; opacity: 0; letter-spacing: .12em; animation: withIn 1.3s ease 1.7s forwards; }
+@keyframes withIn { to { opacity: 1; letter-spacing: .01em; } }
+.intro-progress { position: absolute; left: 5%; right: calc(5% + 90px); bottom: 56px; height: 1px; background: rgba(201,169,110,.14); }
+.intro-progress span { display: block; height: 100%; width: 100%; background: #c9a96e; transform-origin: left; transform: scaleX(0); animation: progress var(--intro-ms, 5200ms) linear .2s forwards; }
+@keyframes progress { to { transform: scaleX(1); } }
+.intro-skip { position: absolute; right: 5%; bottom: 34px; padding: 10px 20px; min-height: 44px; border: 1px solid rgba(255,255,255,.35); border-radius: 999px; color: #fff; font-size: 14.5px; transition: border-color .2s, background .2s; }
+.intro-skip:hover { border-color: #c9a96e; background: rgba(201,169,110,.12); }
+@media (max-width: 600px) { .intro-logos { gap: 16px; } .intro-x { width: 20px; height: 20px; } .intro-progress { bottom: 40px; right: calc(5% + 80px); } .intro-skip { bottom: 18px; } }
 
 /* ---------- Üst bar ---------- */
 .bar { position: fixed; z-index: 40; top: 0; left: 0; right: 0; height: 64px; display: flex; align-items: center; gap: 18px; padding: 0 20px; background: linear-gradient(to bottom, rgba(16,24,32,.92), rgba(16,24,32,.6)); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
@@ -61,13 +67,22 @@ h1, h2, h3 { margin: 0; line-height: 1.1; font-weight: 700; }
 .stage { position: fixed; inset: 64px 0 0 0; }
 .view { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .6s ease, visibility 0s linear .6s; }
 .view.on { opacity: 1; visibility: visible; transition: opacity .6s ease, visibility 0s; }
+#v-site.enter .scene { animation: siteIn 1.6s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes siteIn { from { transform: scale(1.08); filter: brightness(.4); } to { transform: none; filter: none; } }
 
 /* Proje sahnesi */
 #v-site { background: #0b1119; }
 .scene { position: absolute; inset: 0; transition: transform .9s cubic-bezier(.6,.05,.3,1), opacity .9s ease; }
 .scene.zoom { opacity: 0; }
-.scene svg, .scene img { width: 100%; height: 100%; display: block; }
-.scene img { object-fit: cover; }
+.scene svg, .scene img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.scene img { object-fit: cover; object-position: center; transition: opacity .9s ease; }
+.scene img.off { opacity: 0; }
+.area { cursor: pointer; }
+.area polygon { fill: rgba(245,197,66,0); stroke: rgba(245,197,66,0); stroke-width: 4; transition: fill .25s, stroke .25s; }
+.area:hover polygon, .area:focus-visible polygon { fill: rgba(245,197,66,.22); stroke: #f5c542; }
+.area:focus { outline: none; }
+.area .pill { transition: transform .25s; transform-box: fill-box; transform-origin: center; }
+.area:hover .pill { transform: scale(1.1); }
 .blk { cursor: pointer; }
 .blk .blk-hl { opacity: 0; transition: opacity .2s; }
 .blk:hover .blk-hl, .blk:focus-visible .blk-hl { opacity: 1; }

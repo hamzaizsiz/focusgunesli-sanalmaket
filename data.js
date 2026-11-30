@@ -11,11 +11,23 @@ const PROJECT = {
   phoneHref: "tel:+908503034344",
   mail: "info@focusprojeler.com",
   partners: [
-    { name: "İZEP İnşaat", logo: null },     // örn. "img/logo-izep.png"
-    { name: "Barışan İnşaat", logo: null },  // örn. "img/logo-barisan.png"
+    { name: "İZYAP İnşaat A.Ş.", logo: "img/logo-izyap.png" },
+    { name: "Barışan İnşaat A.Ş.", logo: "img/logo-barisan.png" },
   ],
-  introImage: null,                          // tanıtım ekranı arka planı
-  exterior: { day: null, night: null },      // ana ekran: gündüz / gece render
+  partnerLine: "iş ortaklığıyla",
+  // Ana ekran: gündüz / gece render. Bloklar resim üzerindeki alanlarla seçilir
+  // (koordinatlar 2400 x 1018 piksellik resme göredir).
+  exterior: {
+    day: "img/exterior-day.jpg",
+    night: "img/exterior-night.jpg",
+    width: 2400,
+    height: 1018,
+    areas: {
+      A: "811,177 950,7 1346,261 1323,280 1323,839 852,839 852,242",
+      B: "1321,498 1421,445 1616,526 1602,540 1602,843 1328,843 1328,508",
+    },
+    labels: { A: [1085, 330], B: [1468, 610] },
+  },
 };
 
 // ---------------------------------------------------------------------

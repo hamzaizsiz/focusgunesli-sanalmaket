@@ -997,6 +997,7 @@ body #s-bul .rbar select{border-radius:999px!important;color:#F2F0EC}
 .intro-logos img.l2{height:var(--h)!important}
 .intro-logos img.l1{height:calc(var(--h)*1.6)!important;margin-bottom:calc(var(--h)*-.078)}
 .intro-logos .intro-x{align-self:flex-end;margin-bottom:calc(var(--h)*.559 - 10px)}
+.map.gmap{background:#1B1E20}.map.gmap iframe{display:block;width:100%;height:100%;border:0}
 </style>
 </head>
 <body>
@@ -1072,9 +1073,8 @@ body #s-bul .rbar select{border-radius:999px!important;color:#F2F0EC}
   <div class="shead"><div><p class="kick">Konum</p><h2>Ulaşımın merkezinde, <em>Güneşli'de.</em></h2><p style="margin-top:12px">Focus Güneşli, İstanbul Bağcılar'da yer alıyor. Metro istasyonu yürüme mesafesinde; Mall of Istanbul yaklaşık 5 dakika, İstanbul Havalimanı yaklaşık 40 dakika uzaklıkta.</p></div><button class="sx" data-close aria-label="Kapat">×</button></div>
   <div class="two">
     <div><ul class="places" id="places"></ul>
-      <div class="addr"><b>Proje adresi</b><br>Güneşli, Bağcılar / İstanbul</div>
-      <p class="note">Süreler yaklaşıktır; şemadaki yönler temsilidir. <a href="https://www.google.com/maps/search/?api=1&query=G%C3%BCne%C5%9Fli+Ba%C4%9Fc%C4%B1lar+%C4%B0stanbul" target="_blank" rel="noopener" style="color:var(--sky);font-weight:600">Haritada aç</a></p></div>
-    <div class="map"><svg id="mapSvg" viewBox="0 0 600 600" role="img" aria-label="Yakın çevre şeması"></svg></div>
+      </div>
+    <div class="map gmap"><iframe title="Focus Güneşli konumu" src="https://maps.google.com/maps?q=41.0361806,28.816704&amp;hl=tr&amp;z=15&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
   </div>
 </div></section>
 
@@ -1444,12 +1444,8 @@ $('#sort').addEventListener('change',e=>{F.sort=e.target.value;renderFinder()});
 $('#reset').onclick=()=>{Object.assign(F,{type:'all',block:'all',floor:'all',minA:100});$('#minA').value=100;renderFinder()};
 
 /* konum: [ad, açıklama, süre, şemadaki halka (dk), yön açısı] */
-const PL=[['Metro istasyonu','Raylı sistem bağlantısı','~2 dk',2,60],['Okul','Eğitim','~2 dk',2,200],['Cami','İbadet','~2 dk',1.6,300],['Ana cadde ve otoyol','Şehir içi bağlantı','~3 dk',3.2,215],['Üniversite','Eğitim','~4 dk',4,25],['Hastane','Sağlık','~4 dk',4,250],['Mall of Istanbul','Alışveriş','~5 dk',4.8,122],['İstanbul Havalimanı','Ulaşım','~40 dk',5,330]];
-$('#places').innerHTML=PL.map((p,i)=>`<li><i>${pad(i+1)}</i><div><b>${p[0]}</b><small>${p[1]}</small></div><span>${p[2]}</span></li>`).join('');
-(()=>{const C=300,R=k=>40+k*48;let s=[1,2,3,4,5].map(k=>`<circle class="ring" cx="${C}" cy="${C}" r="${R(k)}"/><text class="rl" x="${C+5}" y="${C-R(k)-5}">${k===5?'5+ dk':k+' dk'}</text>`).join('');
-  s+=PL.map((p,i)=>{const a=p[4]*Math.PI/180,x=C+Math.cos(a)*R(p[3]),y=C-Math.sin(a)*R(p[3]),right=(Math.cos(a)>=0)!==(p[3]>3);return `<g class="pl"><circle cx="${x}" cy="${y}" r="7"/><text x="${x+(right?12:-12)}" y="${y+4}" text-anchor="${right?'start':'end'}">${pad(i+1)} ${p[0]}</text></g>`}).join('');
-  s+=`<circle cx="${C}" cy="${C}" r="38" fill="#232729" stroke="#FFC36B" stroke-width="2"/><circle cx="${C}" cy="${C}" r="52" fill="none" stroke="#FFC36B" stroke-width="2" opacity=".45"/><text x="${C}" y="${C-1}" text-anchor="middle" fill="#fff" style="font:700 12px Jost,sans-serif;letter-spacing:.14em">FOCUS</text><text x="${C}" y="${C+14}" text-anchor="middle" fill="#E3242B" style="font:700 9.5px Arial,sans-serif;letter-spacing:.06em">GÜNEŞLİ</text>`;
-  $('#mapSvg').innerHTML=s})();
+const PL=[['Metro istasyonu','~2 dk'],['Ana cadde ve otoyol','~3 dk'],['Hastane','~4 dk'],['Mall of Istanbul','~5 dk'],['İstanbul Havalimanı','~40 dk']];
+$('#places').innerHTML=PL.map((p,i)=>`<li><i>${pad(i+1)}</i><div><b>${p[0]}</b></div><span>${p[1]}</span></li>`).join('');
 
 /* ödeme */
 const months=()=>{const n=new Date();return Math.max(0,(DELIVERY.getFullYear()-n.getFullYear())*12+DELIVERY.getMonth()-n.getMonth())};

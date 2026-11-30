@@ -998,12 +998,7 @@ body #s-bul .rbar select{border-radius:999px!important;color:#F2F0EC}
 .intro-logos img.l1{height:calc(var(--h)*1.6)!important;margin-bottom:calc(var(--h)*-.078)}
 .intro-logos .intro-x{align-self:flex-end;margin-bottom:calc(var(--h)*.559 - 10px)}
 .map.gmap{background:#1B1E20}.map.gmap iframe{display:block;width:100%;height:100%;border:0}
-#v-bld.fcover .bgs img{object-fit:cover!important}
-#v-bld.fcover{background:linear-gradient(180deg,#1B1E20,#232729)}
-#v-bld.fcover .bgs,#v-bld.fcover #flSvg{top:140px;height:auto;bottom:0}
-#v-bld.fcover #flSvg{height:calc(100% - 140px)}
-#v-bld.fcover .bgs img{-webkit-mask-image:linear-gradient(180deg,transparent,#000 70px);mask-image:linear-gradient(180deg,transparent,#000 70px)}
-@media(max-width:900px){#v-bld.fcover .bgs,#v-bld.fcover #flSvg{top:110px}#v-bld.fcover #flSvg{height:calc(100% - 110px)}}
+#v-bld.fbox .bgs img{object-fit:fill!important}
 </style>
 </head>
 <body>
@@ -1115,15 +1110,23 @@ body #s-bul .rbar select{border-radius:999px!important;color:#F2F0EC}
 <script>
 /* ===== Focus Güneşli: blok karşıdan görünüşleri ve kat bantları ===== */
 const FRONT={
- a:{d:'img/a-on-gunduz.jpg',n:'img/a-on-gece.jpg',vw:2688,vh:1520,cover:1,left:925,right:1756,roofTop:167,groundTop:1127,groundBottom:1260,floors:12},
+ a:{d:'https://d2ol7oe51mr4n9.cloudfront.net/user_3MlHSdBv5tLabTZYUUS2JGqlMFo/d72a1306-6efc-4c90-98c1-3f31158adab0.jpg',n:'https://d2ol7oe51mr4n9.cloudfront.net/user_3MlHSdBv5tLabTZYUUS2JGqlMFo/780cd773-8a5f-44d2-b3a3-97a23930b7c5.jpg',vw:2688,vh:2016,box:1,left:925,right:1756,roofTop:663,groundTop:1623,groundBottom:1756,floors:12},
  b:{d:'https://d2ol7oe51mr4n9.cloudfront.net/user_3MlHSdBv5tLabTZYUUS2JGqlMFo/13b57e38-8aa0-4f39-a263-e82c4d245cfd.jpg',n:'https://d2ol7oe51mr4n9.cloudfront.net/user_3MlHSdBv5tLabTZYUUS2JGqlMFo/1b9712d1-2e11-409d-a414-7046ecdff8e5.jpg',left:234,right:966,roofTop:387,groundTop:1350,groundBottom:1455,floors:10}};
 function siteImg(){const im=document.querySelector('#siteSvg image');if(im)im.setAttribute('href',document.body.classList.contains('night')?'img/exterior-night.jpg':'img/exterior-day.jpg')}
+let curFront=null;
+/* kutu yerleşimi: görsel ekranı doldurur, çatı menünün altında kalır, kat bantları görselle aynı kutuda */
+function layFront(){const F=curFront,v=document.getElementById('v-bld'),sv=document.getElementById('flSvg'),ims=document.querySelectorAll('#bgs img');
+  if(!F||!F.box){sv.removeAttribute('style');ims.forEach(i=>i.removeAttribute('style'));return}
+  const W=v.clientWidth,H=v.clientHeight;if(!W||!H)return;const gap=W<=900?150:175,s=Math.max(W/F.vw,H/F.vh),w=F.vw*s,h=F.vh*s;
+  const l=(W-w)/2,t=Math.min(0,Math.max(H-h,gap-F.roofTop*s));const st=`inset:auto;left:${l}px;top:${t}px;width:${w}px;height:${h}px;`;
+  sv.setAttribute('style',st);ims.forEach(i=>i.setAttribute('style',st))}
+addEventListener('resize',layFront);addEventListener('hashchange',()=>{requestAnimationFrame(layFront);setTimeout(layFront,80)});
 function buildFront(b){
   const F=FRONT[b.id];if(!F)return;
   const night=document.body.classList.contains('night');
   document.getElementById('bgs').innerHTML=`<img data-k="on-d" src="${F.d}" alt="${b.L} Blok ön cephe" class="${night?'':'on'}"><img data-k="on-n" src="${F.n}" alt="${b.L} Blok ön cephe, gece" class="${night?'on':''}">`;
   document.getElementById('flSvg').setAttribute('viewBox',`0 0 ${F.vw||1200} ${F.vh||1607}`);
-  document.getElementById('flSvg').setAttribute('preserveAspectRatio',F.cover?'xMidYMid slice':'xMidYMid meet');document.getElementById('v-bld').classList.toggle('fcover',!!F.cover);
+  document.getElementById('flSvg').setAttribute('preserveAspectRatio',F.box?'none':'xMidYMid meet');document.getElementById('v-bld').classList.toggle('fbox',!!F.box);curFront=F;layFront();requestAnimationFrame(layFront);setTimeout(layFront,80);
   const fh=(F.groundTop-F.roofTop)/F.floors,w=F.right-F.left;let s='';
   b.floors.forEach(f=>{if(!f.units.length)return;const n=f.k==='z'?0:+f.k;if(!n)return;const y=F.groundTop-n*fh;
     const tx=F.right+24,ty=y+fh/2-26;

@@ -866,12 +866,12 @@ body{background:#232729}
 .logo .fbrand .fgun{display:block;width:72px;height:13px;overflow:visible;filter:drop-shadow(0 1px 3px rgba(0,0,0,.5))}
 .logo .fbrand .fgun text{font:500 17px Jost,Arial,sans-serif;fill:#E3242B}
 .logo .plogos{gap:12px!important;align-items:center!important}
-.logo .plogos .pl1{height:28px!important;transform:translateY(-3px)}
-.logo .plogos .pl2{height:19px!important}
+.logo .plogos .pl1{height:24px!important;transform:none}
+.logo .plogos .pl2{height:24px!important}
 .logo .plogos .px{width:11px;height:11px;flex:none}
 .logo .plogos .px line{stroke:#fff;stroke-width:2.2;stroke-linecap:round}
-@media(max-width:900px){.logo{gap:12px!important}.logo .fbrand .flogo{height:26px!important}.logo .fbrand .fgun{width:54px;height:9.7px}.logo .plogos .pl1{height:20px!important;transform:translateY(-2px)}.logo .plogos .pl2{height:14px!important}.logo .plogos .px{width:8px;height:8px}}
-@media(max-width:420px){.logo .plogos .pl1{height:16px!important}.logo .plogos .pl2{height:11px!important}.logo .plogos{gap:7px!important;padding-left:10px!important}}
+@media(max-width:900px){.logo{gap:12px!important}.logo .fbrand .flogo{height:26px!important}.logo .fbrand .fgun{width:54px;height:9.7px}.logo .plogos .pl1{height:18px!important;transform:none}.logo .plogos .pl2{height:18px!important}.logo .plogos .px{width:8px;height:8px}}
+@media(max-width:420px){.logo .plogos .pl1{height:14px!important}.logo .plogos .pl2{height:14px!important}.logo .plogos{gap:7px!important;padding-left:10px!important}}
 /* bina sınırında sarı filtre */
 .hs .ar{fill:rgba(255,195,107,0)!important;stroke:rgba(255,195,107,0)!important;stroke-width:3!important;stroke-linejoin:round;transition:fill .35s,stroke .35s}
 .hs .arg{fill:none;stroke:rgba(255,195,107,0);stroke-width:14;transition:stroke .35s;pointer-events:none}
@@ -1124,7 +1124,7 @@ const UNIT_IMG={};
 /* Temsili daire planları (tipe göre) */
 const TYPE_IMG={};
 const DELIVERY=new Date(2029,0,1); /* örnek: teslim tarihi gelince güncelleyin */   /* tahmini teslim */
-const IDLE_SEC=90;                   /* dokunulmazsa görsel gösterisine geçiş (sn) */                     /* örnek: {'A-12':'satildi','B-5':'opsiyon'} */
+const IDLE_SEC=60;                   /* dokunulmazsa görsel gösterisine geçiş (sn) */                     /* örnek: {'A-12':'satildi','B-5':'opsiyon'} */
 
 const fmt=n=>n.toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2});
 const wa=t=>TEL;
